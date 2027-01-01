@@ -1,0 +1,6 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'id.todoku'
+  compileSdk 34
+  defaultConfig { applicationId 'id.todoku'; minSdk 24; targetSdk 34; versionCode 1; versionName '1.0' }
+}

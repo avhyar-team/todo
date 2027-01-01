@@ -1,0 +1,127 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+:root{--bg:#F9F9FD;--fg:#2D3038;--card:#EBEEF5;--nav:#E7EBF4;--p:#3C6287;--pill:#BFCCDD;--fab:#ACD2FD}
+.dark{--bg:#15171C;--fg:#E8EAF0;--card:#232731;--nav:#1E222B;--pill:#3A4456}
+*{box-sizing:border-box;margin:0;padding:0}body{font:16px sans-serif;background:var(--bg);color:var(--fg);padding:0 16px 220px}
+header{display:flex;justify-content:space-between;padding:16px 0 28px;font-size:23px;font-weight:600}
+h2{font-size:19px;margin:20px 0 10px}h1{text-align:center;font-size:27px;margin:4px 0 20px}
+.stats{display:flex;gap:18px;margin-bottom:22px}.stats div{flex:1;background:var(--card);border-radius:16px;padding:16px 2px;text-align:center;font-size:13px;box-shadow:0 1px 3px #0002}.stats b{display:block;font-size:23px;margin-bottom:3px}
+.row{display:flex;gap:18px;min-height:62px;position:relative}.row:before{content:"";position:absolute;left:11px;top:28px;bottom:4px;width:2px;background:var(--p)}.row.add:before{display:none}
+.dot{width:24px;height:24px;border:2px solid var(--p);border-radius:50%;flex:none;background:none;color:#fff}
+.done .dot{background:var(--p)}.done .t{text-decoration:line-through;opacity:.5}.t{font-size:17px}small{color:#65686e;display:block;margin-top:5px}
+.add{color:#75787D;align-items:center;min-height:44px;font-size:17px}.add .dot{background:#75787D;border:0;font-size:19px;line-height:24px;text-align:center}
+.x{margin-left:auto;border:0;background:none;color:#999;font-size:20px;align-self:start}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--nav)}
+.week,nav{display:flex;justify-content:space-around;text-align:center}.month{text-align:right;padding:12px 18px 4px;font-weight:600}
+.week div{width:36px;padding:6px 0;border-radius:10px;font-size:14px;line-height:1.7}.week .on{background:var(--p);color:#fff}
+nav{padding:12px 0;font-size:12px}nav div{flex:1}nav i{display:block;width:58px;margin:0 auto 4px;padding:5px;border-radius:20px;font-style:normal;font-size:19px}nav .on i{background:var(--pill)}
+#fab{position:fixed;right:18px;bottom:172px;width:60px;height:60px;border:0;border-radius:18px;background:var(--fab);color:#234;font-size:30px;box-shadow:0 4px 10px #0003}
+dialog{margin:auto auto 0;width:100%;max-width:100%;border:0;border-radius:24px 24px 0 0;padding:20px;background:var(--bg)}
+input,dialog button{width:100%;font:inherit;padding:12px;margin-top:10px;border-radius:12px;border:1px solid var(--pill)}dialog button{background:var(--p);color:#fff;border:0}
+.ic{border:0;background:none;margin-left:18px}
+.hb{display:flex;align-items:center;gap:4px;padding:10px 0;border-bottom:1px solid var(--nav)}.hb span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}
+.hb button,.hb i{width:28px;height:28px;flex:none;border-radius:50%;text-align:center;font:12px/24px sans-serif;font-style:normal}.hb button{border:2px solid var(--p);background:none;color:var(--p)}.hb button.ok{background:var(--p);color:#fff}.hb button:disabled{opacity:.3}.hb .x{width:20px;border:0;color:#999;font-size:18px}.hb .sp{width:20px}
+textarea{width:100%;height:calc(100vh - 230px);border:0;border-radius:16px;background:var(--card);padding:16px;font:inherit;line-height:1.6}
+.bars{display:flex;align-items:flex-end;gap:10px;height:200px;margin-top:20px}.bars div{flex:1;text-align:center;font-size:12px}.bars u{display:block;background:var(--p);border-radius:6px 6px 0 0;margin:4px 0;min-height:3px}
+header{color:var(--fg)}.ic,.x{color:var(--fg)}input,textarea,dialog,select{background:var(--bg);color:var(--fg)}
+#tb{position:fixed;right:14px;bottom:244px;border:0;border-radius:12px;background:#FFAB00;color:#fff;padding:9px 10px;font-size:15px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--fg);border:0;border-radius:14px;padding:15px;margin-bottom:10px;font:inherit}
+.seg{display:flex;gap:8px;margin-bottom:14px}.seg button{flex:1;padding:10px 4px;border-radius:12px;border:1px solid var(--p);background:none;color:var(--fg)}.seg .ok{background:var(--p);color:#fff}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sw{font-style:normal;font-size:13px;padding:5px 12px;border-radius:20px;background:var(--pill)}.sw.on{background:var(--p);color:#fff}
+.chip{width:32px;height:32px;border-radius:50%;background:var(--p)}label{display:block;font-size:13px;margin-top:10px}label input{width:100%;padding:0}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.pick select{flex:1;padding:10px;border-radius:12px;border:1px solid var(--pill);font:inherit}.pick small{width:100%;text-align:center}
+[hidden]{display:none!important}
+</style>
+<header><span onclick="go(5)" style="cursor:pointer">Akhyar To Do ›</span><span><button class="ic" aria-label="Cari" onclick="go(3)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg></button><button class="ic" aria-label="Progres" onclick="go(4)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l6-7 5 4 7-9"/></svg></button></span></header><main id="m"></main><button id="fab" aria-label="Tambah tugas" onclick="add()">+</button>
+<button id="tb" onclick="timer()">00:00</button><dialog id="td"></dialog>
+<footer id="f"></footer>
+<dialog id="d"><form method="dialog" id="fm"><b>Tugas baru</b><input id="n" placeholder="Nama tugas" required><input id="dt" type="date"><input id="tm" type="time"><button>Simpan tugas</button><button type="button" onclick="d.close()" style="background:none;color:var(--p)">Batal</button></form></dialog>
+<script>
+const key=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'),now=new Date(),today=key(now);
+const day=n=>{const x=new Date(now);x.setDate(x.getDate()+n);return x};
+const fmt=(x,o)=>x.toLocaleDateString(bhs=='en'?'en-GB':'id-ID',o);
+let L;try{L=JSON.parse(localStorage.t)}catch(e){}
+L=L||[['Pergi berjalan-jalan','12:00'],['Selesaikan sesuatu yang kecil','14:15'],['Rencanakan hari saya','16:30'],['Baca sesuatu','18:45']].map(([n,h])=>({n,h,d:today,ok:false}));
+let tab=0,sel=today;
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const row=t=>{const i=L.indexOf(t);return`<div class="row ${t.ok?'done':''}"><button class="dot" onclick="tog(${i})">${t.ok?'✓':''}</button><div><div class="t">${esc(t.n)}</div><small>${t.h?'🕒 '+t.h:''}</small></div><button class="x" onclick="del(${i})" aria-label="Hapus">×</button></div>`};
+const list=a=>a.sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h)).map(row).join('');
+const plus=(d,s)=>`<div class="row add" onclick="add('${d}')"><span class="dot">+</span>${s}</div>`;
+const on=d=>L.filter(t=>t.d==d);
+let H;try{H=JSON.parse(localStorage.h)}catch(e){}
+H=H||[{n:'Olahraga',c:{}},{n:'Baca buku',c:{}}];
+let q='';
+const week=()=>[0,1,2,3,4,5,6].map(i=>day(i-((now.getDay()+6)%7)));
+function go(t){tab=t;draw()}
+function hit(i,k){H[i].c[k]=!H[i].c[k];draw()}
+function find(v){q=v;r.innerHTML=list(L.filter(t=>t.n.toLowerCase().includes(v.toLowerCase())))||'<p>Tidak ada jadwal yang cocok.</p>'}
+function note(v){try{localStorage.note=v;st.textContent='Tersimpan otomatis'}catch(e){st.textContent='Gagal menyimpan'}}
+const head=x=>`<h2>${fmt(x,{weekday:'short',day:'numeric',month:'short'})}</h2>`;
+function draw(){try{localStorage.h=JSON.stringify(H);localStorage.t=JSON.stringify(L)}catch(e){}
+const s=new Date(sel+'T00:00'),nx=new Date(s);nx.setDate(nx.getDate()+1);
+if(tab==0)m.innerHTML=head(s)+`<h1>${sel==today?T('Hari ini','Today'):fmt(s,{weekday:'long'})}</h1><div class="stats"><div><b>${on(sel).filter(t=>!t.ok).length}</b>${T('Sisa','Left')}</div><div><b>${L.filter(t=>!t.ok&&t.d&&t.d<today).length}</b>${T('Terlambat','Overdue')}</div><div><b>${L.filter(t=>!t.ok&&!t.d).length}</b>${T('Tak terencana','Unplanned')}</div></div>`+list(on(sel))+plus(sel,T('Tambahkan tugas untuk hari ini','Add a task for today'))+head(nx)+list(on(key(nx)))+plus(key(nx),T('Tambahkan tugas','Add task'));
+if(tab==1){const W=week();m.innerHTML='<h2>To do list</h2><div class="hb"><span></span>'+W.map(x=>`<i>${fmt(x,{weekday:'narrow'})}<br>${x.getDate()}</i>`).join('')+'<b class="sp"></b></div><br>'+H.map((h,i)=>`<div class="hb"><span>${esc(h.n)}</span>`+W.map(x=>{const k=key(x);return`<button class="${h.c[k]?'ok':''}" ${k>today?'disabled':''} aria-label="${esc(h.n)} ${k}" onclick="hit(${i},'${k}')">${h.c[k]?'✓':''}</button>`}).join('')+`<button class="x" aria-label="Hapus" onclick="H.splice(${i},1);draw()">×</button></div>`).join('')}
+if(tab==2){let v='';try{v=localStorage.note||''}catch(e){}m.innerHTML='<h2>'+T('Catatan','Notes')+'</h2><textarea placeholder="Tulis catatan di sini" oninput="note(this.value)">'+esc(v)+'</textarea><small id="st">Tersimpan otomatis</small>'}
+if(tab==3){m.innerHTML='<h2>Cari jadwal</h2><input placeholder="Ketik nama jadwal" oninput="find(this.value)"><br><br><div id="r"></div>';m.querySelector('input').value=q;find(q)}
+if(tab==4)chart();
+if(tab==5)settings();
+fab.hidden=tab>1;tb.hidden=tab>3;sync();
+let w='';const mon=-((now.getDay()+6)%7)-4;
+const start=-((now.getDay()+6)%7);
+for(let i=start;i<start+7;i++){const x=day(i);w+=`<div class="${key(x)==sel?'on':''}" onclick="sel='${key(x)}';tab=0;draw()">${fmt(x,{weekday:'narrow'})}<br>${x.getDate()}</div>`}
+f.innerHTML=(tab==0?`<div class="month">${fmt(s,{month:'long',year:'numeric'})}</div><div class="week">${w}</div>`:'')+'<nav>'+[['☑',T('Linimasa','Timeline')],['◉','To do list'],['✎',T('Catatan','Notes')]].map(([c,n],i)=>`<div class="${i==tab?'on':''}" onclick="go(${i})"><i>${c}</i>${n}</div>`).join('')+'</nav>'}
+function add(x){dt.hidden=tm.hidden=tab==1;n.value='';dt.value=x===undefined?sel:x;tm.value='';d.showModal()}
+fm.onsubmit=()=>{if(n.value.trim())tab==1?H.push({n:n.value.trim(),c:{}}):L.push({n:n.value.trim(),d:dt.value,h:tm.value,ok:false});setTimeout(draw)};
+function tog(i){L[i].ok=!L[i].ok;draw()}function del(i){L.splice(i,1);draw()}function clearDone(){L=L.filter(t=>!t.ok);draw()}
+const get=(k,v)=>{try{return localStorage[k]||v}catch(e){return v}},set=(k,v)=>{try{localStorage[k]=v}catch(e){}};
+let per=0,bhs=get('lang','id');
+const T=(a,b)=>bhs=='en'?b:a;
+const count=k=>on(k).filter(t=>t.ok).length+H.filter(h=>h.c[k]).length;
+const monday=(y,w)=>{const j=new Date(y,0,4);return new Date(y,0,4-(j.getDay()+6)%7+(w-1)*7)};
+const weeks=y=>Math.round((monday(y+1,1)-monday(y,1))/6048e5);
+const th=new Date(now.getFullYear(),now.getMonth(),now.getDate()-(now.getDay()+6)%7+3);
+let cy=now.getFullYear(),cm=now.getMonth(),wy=th.getFullYear(),cw=Math.round((th-monday(wy,1)-2592e5)/6048e5)+1;
+const sel_=(v,list,js)=>`<select aria-label="periode" onchange="${js}">${list.map(([a,b])=>`<option value="${a}" ${a==v?'selected':''}>${b}</option>`).join('')}</select>`;
+const years=v=>{const a=[...L.map(t=>+t.d.slice(0,4)),...H.flatMap(h=>Object.keys(h.c).map(k=>+k.slice(0,4))),now.getFullYear(),v].filter(Boolean),out=[];for(let y=Math.min(...a)-5;y<=Math.max(...a)+5;y++)out.push([y,y]);return out};
+const span=(a,n)=>[...Array(n)].map((_,i)=>key(new Date(a.getFullYear(),a.getMonth(),a.getDate()+i)));
+function chart(){let G,X,P;
+if(per==0){cw=Math.min(cw,weeks(wy));const a=monday(wy,cw),K=span(a,7),o={day:'numeric',month:'short'};G=K.map(k=>[k]);X=K.map(k=>fmt(new Date(k+'T00:00'),{weekday:'narrow'}));
+P=sel_(cw,[...Array(weeks(wy))].map((_,i)=>[i+1,T('Minggu ke-','Week ')+(i+1)]),'cw=+this.value;draw()')+sel_(wy,years(wy),'wy=+this.value;draw()')+`<small>${fmt(a,o)} – ${fmt(new Date(K[6]+'T00:00'),{...o,year:'numeric'})}</small>`}
+if(per==1){const K=span(new Date(cy,cm,1),new Date(cy,cm+1,0).getDate());G=K.map(k=>[k]);X=K.map((_,i)=>i%5?'':i+1);
+P=sel_(cm,[...Array(12)].map((_,i)=>[i,fmt(new Date(2000,i,1),{month:'long'})]),'cm=+this.value;draw()')+sel_(cy,years(cy),'cy=+this.value;draw()')}
+if(per==2){G=[...Array(12)].map((_,i)=>span(new Date(cy,i,1),new Date(cy,i+1,0).getDate()));X=G.map((_,i)=>fmt(new Date(cy,i,1),{month:'narrow'}));P=sel_(cy,years(cy),'cy=+this.value;draw()')}
+const D=G.map(g=>g.reduce((a,k)=>a+count(k),0)),K=new Set(G.flat()),C=new Map(),inc=n=>C.set(n,(C.get(n)||0)+1);
+L.forEach(t=>t.ok&&K.has(t.d)&&inc(t.n));H.forEach(h=>Object.keys(h.c).forEach(k=>h.c[k]&&K.has(k)&&inc(h.n)));
+const M=Math.max(1,...D),px=i=>20+i*300/(D.length-1),py=v=>170-v/M*140;
+m.innerHTML=`<h2>${T('Progres','Progress')}</h2><div class="seg">${[T('Mingguan','Weekly'),T('Bulanan','Monthly'),T('Tahunan','Yearly')].map((n,i)=>`<button class="${i==per?'ok':''}" onclick="per=${i};draw()">${n}</button>`).join('')}</div><div class="pick">${P}</div><svg viewBox="0 0 340 200" width="100%" fill="currentColor" font-size="11" text-anchor="middle"><polyline fill="none" stroke="var(--p)" stroke-width="2.5" points="${D.map((v,i)=>px(i)+','+py(v))}"/>${D.map((v,i)=>`<circle cx="${px(i)}" cy="${py(v)}" r="3" fill="var(--p)"/><text x="${px(i)}" y="192">${X[i]}</text>${v&&per!=1?`<text x="${px(i)}" y="${py(v)-9}">${v}</text>`:''}`).join('')}</svg><h2>${T('Sudah diselesaikan','Completed')} (${D.reduce((a,b)=>a+b,0)})</h2>`+([...C].sort((a,b)=>b[1]-a[1]).map(([n,c])=>`<div class="opt line"><span>✓ ${esc(n)}</span><b>${c} ${T('kali','times')}</b></div>`).join('')||`<p>${T('Belum ada yang selesai','Nothing completed yet')}</p>`)}
+const hsl=()=>[get('hu',210),get('sa',39),get('li',38)];
+function theme(){const[h,a,l]=hsl(),e=document.documentElement;e.classList.toggle('dark',get('dark')=='1');e.style.setProperty('--p',`hsl(${h},${a}%,${l}%)`);e.style.setProperty('--fab',`hsl(${h},90%,84%)`)}
+const opt=(n,js)=>`<button class="opt" onclick="${js}">${n}</button>`;
+const app=f=>window.A?f():alert(T('Fitur ini hanya jalan di aplikasi Android','Android app only'));
+const data=()=>JSON.stringify({t:L,h:H,note:get('note','')});
+function csv(){return'nama,tanggal,jam,selesai\n'+L.map(t=>[`"${t.n.replace(/"/g,'""')}"`,t.d,t.h,t.ok?'ya':'belum'].join()).join('\n')}
+function restore(x){try{const o=JSON.parse(x);if(!Array.isArray(o.t)||!Array.isArray(o.h))throw 0;L=o.t;H=o.h;set('note',o.note||'');draw()}catch(e){alert(T('File backup tidak valid','Invalid backup file'))}}
+const sw=o=>`<i class="sw ${o?'on':''}">${o?'ON':'OFF'}</i>`;
+const slide=(k,n,max,min,v)=>`<label>${n}<input type="range" min="${min}" max="${max}" value="${v}" oninput="set('${k}',this.value);theme()"></label>`;
+function settings(){const[h,a,l]=hsl(),lk=window.A?A.locked():false;m.innerHTML=`<h2>${T('Pengaturan','Settings')}</h2>`
++opt(T('Bahasa: Indonesia','Language: English'),"bhs=T('en','id');set('lang',bhs);draw()")
++`<button class="opt line" onclick="set('dark',get('dark')=='1'?'0':'1');theme();draw()"><span>${T('Mode gelap','Dark mode')}</span>${sw(get('dark')=='1')}</button>`
++`<div class="opt"><div class="line"><span>${T('Tema warna','Theme color')}</span><i class="chip"></i></div>${slide('hu',T('Warna','Hue'),360,0,h)}${slide('sa',T('Kepekatan','Saturation'),100,0,a)}${slide('li',T('Terang','Lightness'),60,20,l)}</div>`
++`<button class="opt line" onclick="app(()=>A.lock())"><span>${T('Kunci sidik jari','Fingerprint lock')}</span>${sw(lk)}</button>`
++opt(T('Backup ke Google Drive','Back up to Google Drive'),"app(()=>A.save('akhyar-backup.json',data()))")
++opt(T('Ekspor file (CSV)','Export file (CSV)'),"app(()=>A.save('akhyar-jadwal.csv',csv()))")
++opt(T('Pulihkan','Restore'),'app(()=>A.open())')
++opt(T('Tambahkan widget','Add widget'),'app(()=>A.widget())')}
+function sync(){if(window.A)A.sync(JSON.stringify(L))}
+const left=()=>Math.max(0,Math.ceil((get('end',0)-Date.now())/1000));
+const mmss=x=>String(x/60|0).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
+const plusBtn=()=>`<div class="seg">${[1,5,10].map(n=>`<button onclick="more(${n})">+${n} ${T('menit','min')}</button>`).join('')}</div>`;
+function timer(done){const run=left()>0;td.innerHTML=`<b>${done?T('Waktu habis','Time is up'):'Timer'}</b>`+(run||done?plusBtn():`<input id="min" type="number" min="1" value="25"><button onclick="start()">▶ ${T('Mulai','Start')}</button>`)+(run?`<button onclick="stop()">■ Reset</button>`:'')+`<button onclick="td.close()">${done?T('Selesai','Done'):T('Tutup','Close')}</button>`;if(!td.open)td.showModal()}
+function start(){if(min.value>0){set('end',Date.now()+min.value*60000);td.close();tick()}}
+function more(n){set('end',Math.max(Date.now(),+get('end',0))+n*60000);td.close();tick()}
+function stop(){set('end',0);td.close();tick()}
+function tick(){const x=left();tb.textContent=mmss(x);if(!x&&get('end',0)>0){set('end',0);if(navigator.vibrate)navigator.vibrate([500,200,500]);if(td.open)td.close();timer(true)}}
+setInterval(tick,500);theme();tick();
+draw();
+</script>
